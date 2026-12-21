@@ -8,6 +8,10 @@
 import SwiftUI
 
 struct ContentView: View {
+    private let appName =
+        Bundle.main.object(forInfoDictionaryKey: "CFBundleDisplayName")
+        as? String ?? "GitHub Contributions"
+
     var body: some View {
         ScrollView {
             VStack(spacing: 30) {
@@ -61,7 +65,7 @@ struct ContentView: View {
                         substeps: [
                             "Right-click on your desktop",
                             "Select 'Edit Widgets' from the menu",
-                            "Find 'GithubContributionWidgetMacOS' in the list",
+                            "Find '\(appName)' in the list",
                             "Drag your preferred widget size to the desktop",
                         ]
                     )

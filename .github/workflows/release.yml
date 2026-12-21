@@ -1,0 +1,35 @@
+name: Release
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*.*.*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: macos-26
+    timeout-minutes: 30
+    env:
+      TAG: ${{ github.ref_type == 'tag' && github.ref_name || 'v0.0.0' }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Build
+        run: scripts/build-release.sh "${TAG#v}"
+
+      - name: Publish release
+        if: github.ref_type == 'tag'
+        run: |
+          gh release create "$TAG" build/release/GitHubContributions.zip* \
+            --verify-tag \
+            --title "$TAG" \
+            --generate-notes \
+            --notes "Install or update from Terminal (macOS blocks the zip if you download it in a browser):
+
+          \`\`\`bash
+          curl -fsSL https://raw.githubusercontent.com/$GITHUB_REPOSITORY/main/install.sh | bash
+          \`\`\`"

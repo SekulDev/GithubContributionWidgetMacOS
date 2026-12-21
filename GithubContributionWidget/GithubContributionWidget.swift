@@ -105,6 +105,12 @@ struct GithubContributionWidgetEntryView: View {
 struct GithubContributionWidget: Widget {
     let kind: String = "GithubContributionWidget"
 
+    #if DEBUG
+        private let displayName = "GitHub Activity (Dev)"
+    #else
+        private let displayName = "GitHub Activity"
+    #endif
+
     var body: some WidgetConfiguration {
         AppIntentConfiguration(
             kind: kind,
@@ -113,7 +119,7 @@ struct GithubContributionWidget: Widget {
         ) { entry in
             GithubContributionWidgetEntryView(entry: entry)
         }
-        .configurationDisplayName("GitHub Activity")
+        .configurationDisplayName(displayName)
         .description("Track your GitHub contribution activity.")
         .supportedFamilies([.systemSmall, .systemMedium])
         .contentMarginsDisabled()

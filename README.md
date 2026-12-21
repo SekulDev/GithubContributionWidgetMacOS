@@ -14,37 +14,19 @@ If you have suggestions, improvements, or bug fixes, feel free to open a pull re
 
 ## Requirements
 
-- macOS 11.0 (Big Sur) or later
-- Xcode 12.0 or later (includes Command Line Tools and Swift 5.0+)
-- Git
+- macOS 14 (Sonoma) or later
 
 ## Installation
 
-### 1. Install Xcode Command Line Tools
-
-If you don't have Xcode installed, you'll need at least the Command Line Tools:
+Run this in Terminal:
 
 ```bash
-xcode-select --install
+curl -fsSL https://raw.githubusercontent.com/SekulDev/GithubContributionWidgetMacOS/main/install.sh | bash
 ```
 
-### 2. Clone the Repository
+It downloads the latest release, puts **GitHub Contributions** in your Applications folder and opens it. You don't need Xcode. To update, run the same command again.
 
-```bash
-git clone https://github.com/SekulDev/GithubContributionWidgetMacOS.git
-cd GithubContributionWidgetMacOS
-```
-
-### 3. Build and Install
-
-Run the installation script:
-
-```bash
-chmod +x install.sh
-./install.sh
-```
-
-This script will build the application and copy it to your Applications folder.
+> Please don't download the zip from the Releases page in a browser. The app isn't notarized by Apple, so macOS blocks it when it comes from a browser.
 
 ## Widget Setup Guide
 
@@ -61,7 +43,7 @@ This script will build the application and copy it to your Applications folder.
 
 1. Right-click on your desktop
 2. Select **"Edit Widgets"** from the menu
-3. Find **"GithubContributionWidgetMacOS"** in the list
+3. Find **"GitHub Contributions"** in the list
 4. Drag your preferred widget size to the desktop
 
 ### Step 3: Configure Your Widget
@@ -72,6 +54,31 @@ This script will build the application and copy it to your Applications folder.
 4. Click **"Done"** to save your settings
 
 **You're all set!** Enjoy tracking your contributions right from your desktop.
+
+## Development
+
+You need Xcode 26 or later. Open `GithubContributionWidgetMacOS.xcodeproj` and run the `GithubContributionWidgetMacOS` scheme.
+
+Debug builds are a separate app, so they can be installed next to the release:
+
+|                | Release                                      | Debug                                            |
+| -------------- | -------------------------------------------- | ------------------------------------------------ |
+| App name       | GitHub Contributions                         | GitHub Contributions Dev                         |
+| Icon           | Normal                                       | Orange "DEV" banner                              |
+| Name in widget gallery | GitHub Activity                      | GitHub Activity (Dev)                            |
+| Bundle ID      | `io.github.sekuldev.GithubContributionWidget` | `io.github.sekuldev.GithubContributionWidget.dev` |
+
+### Releasing
+
+Push a version tag from `main`. GitHub Actions builds the app and publishes the release. Pushes to `main` without a tag only check that it builds:
+
+```bash
+git checkout main && git pull
+git tag v1.0.0
+git push origin v1.0.0
+```
+
+To build the same package locally, run `scripts/build-release.sh 1.0.0`.
 
 ## Contributing
 
