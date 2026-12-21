@@ -11,6 +11,10 @@ After changing code, the project file or build configuration:
 
 Don't report the work as done while `make check` fails. If you can't run it, say so. Fix the cause of a lint error instead of disabling the rule.
 
+## Local app preview
+
+After each coherent batch of changes to app or widget sources, assets, or build settings, follow the [refresh-app-preview skill](.claude/skills/refresh-app-preview/SKILL.md) to rebuild and reopen the Debug app. Run it again if you change the app after the last refresh.
+
 ## Code style
 
 - Do not add comments in code. Write one only if it is really, really needed or the user asks for it.
