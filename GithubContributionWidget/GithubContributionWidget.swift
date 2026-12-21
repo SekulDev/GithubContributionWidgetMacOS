@@ -31,28 +31,33 @@ struct Provider: AppIntentTimelineProvider {
         var message: String?
         var minutes = 30
 
-        if let label = configuration.account {
+        let labels = configuration.accountLabels
+        if labels.isEmpty {
+            message = missingAccountMessage(for: configuration)
+        } else {
             do {
-                let account = try AccountStore.shared.account(label: label)
-                profileURL = account.profileURL
                 contributions = try await ContributionAPI.fetchContributions(
-                    accountID: account.id
+                    accountLabels: labels
                 )
-            } catch AccountStoreError.reauthorizationRequired {
-                message = "Open the app to reconnect \(label)"
-            } catch AccountStoreError.accountNotFound {
-                message =
-                    "\(label) was removed. Edit the widget to choose another account"
+                if !configuration.combinesAccounts {
+                    profileURL = try AccountStore.shared
+                        .account(label: labels[0]).profileURL
+                }
+            } catch let error as AccountFetchError {
+                switch error.reason {
+                case AccountStoreError.reauthorizationRequired:
+                    message = "Open the app to reconnect \(error.label)"
+                case AccountStoreError.accountNotFound:
+                    message =
+                        "\(error.label) was removed. Edit the widget to choose another account"
+                default:
+                    message = "Couldn't load \(error.label). Trying again soon"
+                    minutes = 5
+                }
             } catch {
-                message = "Couldn't load \(label). Trying again soon"
+                message = "Couldn't load contributions. Trying again soon"
                 minutes = 5
             }
-        } else if let accounts = try? AccountStore.shared.accounts(),
-            accounts.isEmpty
-        {
-            message = "Open the app to add an account"
-        } else {
-            message = "Edit the widget to choose an account"
         }
 
         await AccountStore.shared.renewIdleTokens()
@@ -71,6 +76,18 @@ struct Provider: AppIntentTimelineProvider {
         )!
 
         return Timeline(entries: [entry], policy: .after(refreshDate))
+    }
+
+    private func missingAccountMessage(
+        for configuration: ConfigurationAppIntent
+    ) -> String {
+        if let accounts = try? AccountStore.shared.accounts(), accounts.isEmpty
+        {
+            return "Open the app to add an account"
+        }
+        return configuration.combinesAccounts
+            ? "Edit the widget to choose the accounts to combine"
+            : "Edit the widget to choose an account"
     }
 }
 
