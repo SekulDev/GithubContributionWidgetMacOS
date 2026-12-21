@@ -55,7 +55,11 @@
 		00A91C2A2E8816DC00A5D4D4 /* Exceptions for "GithubContributionWidget" folder in "GithubContributionWidgetTests" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
+				AutoTheme.swift,
+				ColorTheme.swift,
 				ContributionAPI.swift,
+				Models.swift,
+				Theme.swift,
 			);
 			target = 00A91C222E8816DC00A5D4D4 /* GithubContributionWidgetTests */;
 		};

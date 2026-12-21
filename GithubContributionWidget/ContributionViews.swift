@@ -4,6 +4,7 @@ import WidgetKit
 struct ContributionCell: View {
     let contribution: ContributionDay
     let size: CGFloat
+    let palette: ThemePalette
     @Environment(\.widgetRenderingMode) private var renderingMode
     @Environment(\.showsWidgetContainerBackground) private var showsBackground
 
@@ -15,7 +16,7 @@ struct ContributionCell: View {
         let color =
             isMonochrome && intensity != .transparent
             ? Color(white: brightness)
-            : intensity.color
+            : palette.color(for: intensity)
 
         RoundedRectangle(cornerRadius: size * 0.2)
             .fill(color)
@@ -27,6 +28,7 @@ struct ContributionCell: View {
 struct ContributionGrid: View {
     let contributions: [ContributionDay]
     let family: WidgetFamily
+    let palette: ThemePalette
 
     private var spacing: CGFloat { 3.0 }
 
@@ -65,7 +67,8 @@ struct ContributionGrid: View {
                         ForEach(0..<7) { dayIndex in
                             ContributionCell(
                                 contribution: weeksArray[weekIndex][dayIndex],
-                                size: cellSize
+                                size: cellSize,
+                                palette: palette
                             )
                         }
                     }

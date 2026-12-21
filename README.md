@@ -50,7 +50,8 @@ It downloads the latest release, puts **GitHub Contributions** in your Applicati
 1. Right-click on the newly added widget
 2. Select **"Edit Widget"**
 3. Choose your account from the list
-4. Click **"Done"** to save your settings
+4. Choose a theme: **Auto**, **GitHub**, **GitLab**, **Halloween** or **Winter**. Auto, the default, is the GitHub theme, except for Halloween on October 31 and Winter on December 24–26. Every theme follows the light or dark appearance of your Mac
+5. Click **"Done"** to save your settings
 
 **You're all set!** Enjoy tracking your contributions right from your desktop.
 
@@ -116,6 +117,14 @@ Install the linter once with `brew install swiftlint`. The formatter, `swift for
 | `make check`        | Runs all three checks, like CI does on every pull request |
 
 Rules for coding agents are in `AGENTS.md`.
+
+### Adding a Theme
+
+1. Add a `ColorTheme` with a light and a dark palette in `GithubContributionWidget/ColorTheme.swift`. If the colors depend on more than the appearance, for example on the date, write a new type that conforms to `Theme` instead, like `AutoTheme`
+2. Add a case with its name and theme to `ThemeOption`, which is the list in the widget settings
+3. For a seasonal theme, add its dates to `AutoTheme`
+
+Don't change the names of existing options, because widgets save them.
 
 ### Releasing
 

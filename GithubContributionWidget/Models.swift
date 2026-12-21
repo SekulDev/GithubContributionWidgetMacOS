@@ -25,19 +25,6 @@ enum ContributionIntensity: Int, Hashable, CaseIterable {
     case medium = 2
     case high = 3
     case veryHigh = 4
-
-    var color: Color {
-        switch self {
-        case .transparent:
-            return Color.black.opacity(0)
-        case .none:
-            return Color(red: 0.16, green: 0.20, blue: 0.24)
-        case .low: return Color(hex: "0e4429")
-        case .medium: return Color(hex: "006d32")
-        case .high: return Color(hex: "26a641")
-        case .veryHigh: return Color(hex: "39d353")
-        }
-    }
 }
 
 extension Color {
