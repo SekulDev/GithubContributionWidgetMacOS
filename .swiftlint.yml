@@ -1,0 +1,11 @@
+disabled_rules:
+  # Formatting is owned by swift-format
+  - closure_parameter_position
+  - line_length
+  - opening_brace
+  - trailing_comma
+  # Response types mirror the nesting of the JSON they decode
+  - nesting
+
+identifier_name:
+  excluded: [a, r, g, b, id]
