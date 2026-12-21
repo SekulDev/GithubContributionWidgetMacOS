@@ -4,6 +4,7 @@ enum ThemeOption: String, CaseIterable {
     case gitlab = "GitLab"
     case halloween = "Halloween"
     case winter = "Winter"
+    case monochrome = "Monochrome"
 
     var theme: any Theme {
         switch self {
@@ -12,6 +13,7 @@ enum ThemeOption: String, CaseIterable {
         case .gitlab: ColorTheme.gitlab
         case .halloween: ColorTheme.halloween
         case .winter: ColorTheme.winter
+        case .monochrome: ColorTheme.monochrome
         }
     }
 }

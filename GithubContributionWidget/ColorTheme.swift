@@ -85,4 +85,23 @@ extension ColorTheme {
             veryHigh: Color(hex: "cae8ff")
         )
     )
+
+    static let monochrome = ColorTheme(
+        light: ThemePalette(
+            background: .white,
+            none: Color(hex: "ededed"),
+            low: Color(hex: "bfbfbf"),
+            medium: Color(hex: "8f8f8f"),
+            high: Color(hex: "5c5c5c"),
+            veryHigh: Color(hex: "262626")
+        ),
+        dark: ThemePalette(
+            background: Color(hex: "141414"),
+            none: Color(hex: "292929"),
+            low: Color(hex: "555555"),
+            medium: Color(hex: "858585"),
+            high: Color(hex: "b5b5b5"),
+            veryHigh: Color(hex: "ededed")
+        )
+    )
 }
