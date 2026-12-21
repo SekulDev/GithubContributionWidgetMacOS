@@ -51,7 +51,7 @@ nonisolated struct AccountStore: Sendable {
 
     func save(_ account: GitHubAccount, tokens: GitHubTokens) async throws {
         try await withLock {
-            var records = (try? load()) ?? []
+            var records = try load()
             let record = Record(account: account, tokens: tokens)
             if let index = records.firstIndex(where: {
                 $0.account.id == account.id

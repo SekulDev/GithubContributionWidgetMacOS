@@ -15,7 +15,7 @@ final class AccountsModel {
         } catch {
             accounts = []
             errorMessage =
-                "Saved accounts can't be read on this Mac. Add them again to continue.\n\n\(error.localizedDescription)"
+                "Saved accounts couldn't be read.\n\n\(error.localizedDescription)"
         }
     }
 
