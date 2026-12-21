@@ -4,9 +4,22 @@ A simple macOS widget that displays your GitHub or GitLab contribution graph dir
 
 <img src="image.png" alt="Github Contribution Widget"/>
 
+## Features
+
+- Contribution graph right on your desktop
+- GitHub, gitlab.com and self-hosted GitLab accounts
+- Several accounts, with a different one in each widget or a few combined into one graph
+- Six themes that follow light and dark mode, including seasonal ones for Halloween and Winter
+- Automatic refresh about every 30 minutes
+- Click the widget to open your profile (single-account widgets)
+- Sign-in through the browser, with no personal access tokens to create
+- Tokens encrypted with your Mac's Secure Enclave, and no backend in between
+
 ## About This Project
 
-This app was created in a "one-time vibe" coding session. I had never worked with Swift or macOS development before, but I wanted to see my GitHub contributions as a desktop widget - so I just built it. It's nothing fancy, just a straightforward contribution graph on your desktop.
+This app is vibe coded. I had never worked with Swift or macOS development before, but I wanted to see my GitHub contributions as a desktop widget - so I just built it.
+
+Let's be honest: it's slop that just works. It does its job on my desktop, but it's nothing solid, so don't expect polished code or a serious product.
 
 If you have suggestions, improvements, or bug fixes, feel free to open a pull request!
 
@@ -131,18 +144,6 @@ Rules for coding agents are in `AGENTS.md`.
 3. For a seasonal theme, add its dates to `AutoTheme`
 
 Don't change the names of existing options, because widgets save them.
-
-### Releasing
-
-Push a version tag from `main`. GitHub Actions builds the app and publishes the release. Pushes to `main` without a tag only check that it builds:
-
-```bash
-git checkout main && git pull
-git tag v1.0.0
-git push origin v1.0.0
-```
-
-To build the same package locally, run `scripts/build-release.sh 1.0.0`.
 
 ## Contributing
 
