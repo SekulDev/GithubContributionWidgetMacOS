@@ -20,7 +20,7 @@ struct SetupGuideView: View {
                             )
                         )
 
-                    Text("GitHub Contribution Widget")
+                    Text("Contribution Widget")
                         .font(.largeTitle)
                         .fontWeight(.bold)
 
@@ -36,11 +36,12 @@ struct SetupGuideView: View {
                     StepCard(
                         number: 1,
                         icon: "person.crop.circle.badge.plus",
-                        title: "Add Your GitHub Account",
+                        title: "Add Your GitHub or GitLab Account",
                         color: .purple,
                         substeps: [
                             "Click 'Add Account' in the sidebar",
-                            "Copy the code and open GitHub",
+                            "Choose GitHub or GitLab. For a self-hosted GitLab, enter its address",
+                            "Copy the code and open the sign-in page",
                             "Paste the code and authorize the app",
                             "Repeat for every account you want to track",
                         ]
@@ -69,7 +70,7 @@ struct SetupGuideView: View {
                         substeps: [
                             "Right-click on the newly added widget",
                             "Select 'Edit Widget' from the menu",
-                            "Choose your GitHub account from the list",
+                            "Choose your account from the list",
                             "Click 'Done' to save your settings",
                         ]
                     )

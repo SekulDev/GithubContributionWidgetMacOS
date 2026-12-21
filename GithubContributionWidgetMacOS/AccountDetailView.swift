@@ -1,7 +1,7 @@
 import SwiftUI
 
 struct AccountDetailView: View {
-    let account: GitHubAccount
+    let account: Account
     let reconnect: () -> Void
     let remove: () -> Void
 
@@ -13,16 +13,14 @@ struct AccountDetailView: View {
                 Text(account.name ?? account.login)
                     .font(.title)
                     .fontWeight(.bold)
-                if let profile = URL(
-                    string: "https://github.com/\(account.login)"
-                ) {
-                    Link("@\(account.login)", destination: profile)
-                }
+                Link("@\(account.login)", destination: account.profileURL)
+                Text(account.serviceName)
+                    .foregroundStyle(.secondary)
             }
 
             if account.needsReauthorization {
                 Label(
-                    "GitHub no longer accepts this sign-in. Reconnect the account to keep its widgets updating.",
+                    "\(account.serviceName) no longer accepts this sign-in. Reconnect the account to keep its widgets updating.",
                     systemImage: "exclamationmark.triangle.fill"
                 )
                 .foregroundStyle(.orange)
@@ -32,7 +30,7 @@ struct AccountDetailView: View {
                 Label("Connected", systemImage: "checkmark.circle.fill")
                     .foregroundStyle(.green)
                 Text(
-                    "To show this account, right-click a widget, select 'Edit Widget' and choose \(account.login)."
+                    "To show this account, right-click a widget, select 'Edit Widget' and choose \(account.label)."
                 )
                 .foregroundStyle(.secondary)
             }

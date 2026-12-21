@@ -27,27 +27,30 @@ struct Provider: AppIntentTimelineProvider {
     ) async -> Timeline<SimpleEntry> {
         let currentDate = Date()
         var contributions: [ContributionDay] = []
+        var profileURL: URL?
         var message: String?
         var minutes = 30
 
-        if let account = configuration.account {
+        if let label = configuration.account {
             do {
-                contributions = try await GitHubAPI.fetchContributions(
+                let account = try AccountStore.shared.account(label: label)
+                profileURL = account.profileURL
+                contributions = try await ContributionAPI.fetchContributions(
                     accountID: account.id
                 )
             } catch AccountStoreError.reauthorizationRequired {
-                message = "Open the app to reconnect \(account.login)"
+                message = "Open the app to reconnect \(label)"
             } catch AccountStoreError.accountNotFound {
-                message = "\(account.login) was removed. Edit the widget to choose another account"
+                message = "\(label) was removed. Edit the widget to choose another account"
             } catch {
                 minutes = 5
             }
         } else if let accounts = try? AccountStore.shared.accounts(),
             accounts.isEmpty
         {
-            message = "Open the app to add a GitHub account"
+            message = "Open the app to add an account"
         } else {
-            message = "Edit the widget to choose a GitHub account"
+            message = "Edit the widget to choose an account"
         }
 
         await AccountStore.shared.renewIdleTokens()
@@ -56,6 +59,7 @@ struct Provider: AppIntentTimelineProvider {
             date: currentDate,
             configuration: configuration,
             contributions: contributions,
+            profileURL: profileURL,
             message: message
         )
         let refreshDate = Calendar.current.date(
@@ -72,6 +76,7 @@ struct SimpleEntry: TimelineEntry {
     let date: Date
     let configuration: ConfigurationAppIntent
     let contributions: [ContributionDay]
+    var profileURL: URL? = nil
     var message: String? = nil
 }
 
@@ -93,11 +98,7 @@ struct GithubContributionWidgetEntryView: View {
         } else {
             ContributionGrid(contributions: entry.contributions, family: family)
                 .containerBackground(.black, for: .widget)
-                .widgetURL(
-                    entry.configuration.account.flatMap {
-                        URL(string: "https://github.com/\($0.login)")
-                    }
-                )
+                .widgetURL(entry.profileURL)
         }
     }
 }
@@ -120,7 +121,7 @@ struct GithubContributionWidget: Widget {
             GithubContributionWidgetEntryView(entry: entry)
         }
         .configurationDisplayName(displayName)
-        .description("Track your GitHub contribution activity.")
+        .description("Track your GitHub or GitLab contribution activity.")
         .supportedFamilies([.systemSmall, .systemMedium])
         .contentMarginsDisabled()
     }
