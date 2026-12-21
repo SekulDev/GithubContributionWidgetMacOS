@@ -88,7 +88,7 @@ struct GithubContributionWidgetEntryView: View {
     @Environment(\.colorScheme) private var colorScheme
 
     private var palette: ThemePalette {
-        entry.configuration.theme.theme.palette(
+        entry.configuration.theme.palette(
             for: colorScheme,
             on: entry.date
         )

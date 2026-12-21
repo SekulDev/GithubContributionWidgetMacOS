@@ -124,7 +124,7 @@ Rules for coding agents are in `AGENTS.md`.
 2. Add a case with its name and theme to `ThemeOption`, which is the list in the widget settings
 3. For a seasonal theme, add its dates to `AutoTheme`
 
-Don't rename existing cases, because widgets save them.
+Don't change the names of existing options, because widgets save them.
 
 ### Releasing
 

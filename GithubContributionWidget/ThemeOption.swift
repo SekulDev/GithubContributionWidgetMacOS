@@ -1,23 +1,9 @@
-import AppIntents
-
-enum ThemeOption: String, AppEnum {
-    case auto
-    case github
-    case gitlab
-    case halloween
-    case winter
-
-    static let typeDisplayRepresentation: TypeDisplayRepresentation = "Theme"
-
-    static let caseDisplayRepresentations:
-        [ThemeOption: DisplayRepresentation] =
-            [
-                .auto: "Auto",
-                .github: "GitHub",
-                .gitlab: "GitLab",
-                .halloween: "Halloween",
-                .winter: "Winter",
-            ]
+enum ThemeOption: String, CaseIterable {
+    case auto = "Auto"
+    case github = "GitHub"
+    case gitlab = "GitLab"
+    case halloween = "Halloween"
+    case winter = "Winter"
 
     var theme: any Theme {
         switch self {
