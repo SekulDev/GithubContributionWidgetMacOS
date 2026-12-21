@@ -52,11 +52,28 @@
 			);
 			target = 00A91BF52E8816DB00A5D4D4 /* GithubContributionWidgetExtension */;
 		};
+		00A91C2A2E8816DC00A5D4D4 /* Exceptions for "GithubContributionWidget" folder in "GithubContributionWidgetTests" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				ContributionAPI.swift,
+			);
+			target = 00A91C222E8816DC00A5D4D4 /* GithubContributionWidgetTests */;
+		};
+		00A91C2B2E8816DC00A5D4D4 /* Exceptions for "GithubContributionWidgetMacOS" folder in "GithubContributionWidgetTests" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				AccountsModel.swift,
+			);
+			target = 00A91C222E8816DC00A5D4D4 /* GithubContributionWidgetTests */;
+		};
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		00A91BE62E88169E00A5D4D4 /* GithubContributionWidgetMacOS */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				00A91C2B2E8816DC00A5D4D4 /* Exceptions for "GithubContributionWidgetMacOS" folder in "GithubContributionWidgetTests" target */,
+			);
 			path = GithubContributionWidgetMacOS;
 			sourceTree = "<group>";
 		};
@@ -64,6 +81,7 @@
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
 				00A91C0B2E8816DC00A5D4D4 /* Exceptions for "GithubContributionWidget" folder in "GithubContributionWidgetExtension" target */,
+				00A91C2A2E8816DC00A5D4D4 /* Exceptions for "GithubContributionWidget" folder in "GithubContributionWidgetTests" target */,
 			);
 			path = GithubContributionWidget;
 			sourceTree = "<group>";

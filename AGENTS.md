@@ -21,4 +21,5 @@ Don't report the work as done while `make check` fails. If you can't run it, say
 
 - Tests live in `Tests` and use Swift Testing (`import Testing`), not XCTest.
 - The test bundle compiles the sources it tests and doesn't launch the app, so don't import the app module.
-- Tests must not use the network or the real accounts folder.
+- Tests must not use the network or the real accounts folder. Use `FakeServer` and `withTemporaryStore` from `Tests/Support`.
+- Nest every suite that uses `AccountStore` in `SecureEnclaveTests`, otherwise parallel tests hang.
