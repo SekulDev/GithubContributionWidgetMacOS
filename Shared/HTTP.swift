@@ -18,10 +18,15 @@ nonisolated enum HTTP {
         return URLSession(configuration: configuration)
     }()
 
+    @TaskLocal static var transport:
+        @Sendable (URLRequest) async throws -> (Data, URLResponse) = {
+            try await session.data(for: $0)
+        }
+
     static func send(_ request: URLRequest) async throws
         -> (data: Data, response: HTTPURLResponse)
     {
-        let (data, response) = try await session.data(for: request)
+        let (data, response) = try await transport(request)
         guard let response = response as? HTTPURLResponse else {
             throw URLError(.badServerResponse)
         }

@@ -1,10 +1,10 @@
 import Foundation
 
 enum ContributionAPI {
-    static func fetchContributions(accountID: String) async throws
-        -> [ContributionDay]
-    {
-        let store = AccountStore.shared
+    static func fetchContributions(
+        accountID: String,
+        store: AccountStore = .shared
+    ) async throws -> [ContributionDay] {
         let service = try store.account(id: accountID).provider.service
         let token = try await store.accessToken(for: accountID)
         do {

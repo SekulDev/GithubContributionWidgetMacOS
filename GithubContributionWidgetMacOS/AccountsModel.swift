@@ -2,12 +2,17 @@ import Foundation
 import Observation
 import WidgetKit
 
+@MainActor
 @Observable
 final class AccountsModel {
     private(set) var accounts: [Account] = []
     var errorMessage: String?
 
-    private let store = AccountStore.shared
+    private let store: AccountStore
+
+    init(store: AccountStore = .shared) {
+        self.store = store
+    }
 
     func reload() {
         do {
