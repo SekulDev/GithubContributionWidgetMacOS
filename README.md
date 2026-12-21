@@ -49,7 +49,7 @@ It downloads the latest release, puts **GitHub Contributions** in your Applicati
 
 1. Right-click on the newly added widget
 2. Select **"Edit Widget"**
-3. Choose a theme: **Auto**, **GitHub**, **GitLab**, **Halloween** or **Winter**. Auto, the default, is the GitHub theme, except for Halloween on October 31 and Winter on December 24–26. Every theme follows the light or dark appearance of your Mac
+3. Choose a theme: **Auto**, **GitHub**, **GitLab**, **Halloween**, **Winter** or **Monochrome**. Auto, the default, is the GitHub theme, except for Halloween on October 31 and Winter on December 24–26. Every theme follows the light or dark appearance of your Mac
 4. Choose your account from the list
 5. Click **"Done"** to save your settings
 
