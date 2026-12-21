@@ -67,6 +67,11 @@
 			path = GithubContributionWidget;
 			sourceTree = "<group>";
 		};
+		00A91C202E8816DC00A5D4D4 /* Shared */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Shared;
+			sourceTree = "<group>";
+		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -94,6 +99,7 @@
 			children = (
 				00A91BE62E88169E00A5D4D4 /* GithubContributionWidgetMacOS */,
 				00A91BFC2E8816DB00A5D4D4 /* GithubContributionWidget */,
+				00A91C202E8816DC00A5D4D4 /* Shared */,
 				00A91BF72E8816DB00A5D4D4 /* Frameworks */,
 				00A91BE52E88169E00A5D4D4 /* Products */,
 			);
@@ -136,6 +142,7 @@
 			);
 			fileSystemSynchronizedGroups = (
 				00A91BE62E88169E00A5D4D4 /* GithubContributionWidgetMacOS */,
+				00A91C202E8816DC00A5D4D4 /* Shared */,
 			);
 			name = GithubContributionWidgetMacOS;
 			packageProductDependencies = (
@@ -158,6 +165,7 @@
 			);
 			fileSystemSynchronizedGroups = (
 				00A91BFC2E8816DB00A5D4D4 /* GithubContributionWidget */,
+				00A91C202E8816DC00A5D4D4 /* Shared */,
 			);
 			name = GithubContributionWidgetExtension;
 			packageProductDependencies = (
@@ -253,6 +261,7 @@
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				APP_BUNDLE_ID = io.github.sekuldev.GithubContributionWidget.dev;
 				APP_DISPLAY_NAME = "GitHub Contributions Dev";
+				APP_STORAGE_DIRECTORY = "GithubContributionWidget-Dev";
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
 				CLANG_ANALYZER_NONNULL = YES;
 				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
@@ -318,6 +327,7 @@
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				APP_BUNDLE_ID = io.github.sekuldev.GithubContributionWidget;
 				APP_DISPLAY_NAME = "GitHub Contributions";
+				APP_STORAGE_DIRECTORY = GithubContributionWidget;
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
 				CLANG_ANALYZER_NONNULL = YES;
 				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
@@ -380,6 +390,7 @@
 				COMBINE_HIDPI_IMAGES = YES;
 				CURRENT_PROJECT_VERSION = 1;
 				ENABLE_APP_SANDBOX = YES;
+				ENABLE_OUTGOING_NETWORK_CONNECTIONS = YES;
 				ENABLE_PREVIEWS = YES;
 				ENABLE_USER_SELECTED_FILES = readonly;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -413,6 +424,7 @@
 				COMBINE_HIDPI_IMAGES = YES;
 				CURRENT_PROJECT_VERSION = 1;
 				ENABLE_APP_SANDBOX = YES;
+				ENABLE_OUTGOING_NETWORK_CONNECTIONS = YES;
 				ENABLE_PREVIEWS = YES;
 				ENABLE_USER_SELECTED_FILES = readonly;
 				GENERATE_INFOPLIST_FILE = YES;
