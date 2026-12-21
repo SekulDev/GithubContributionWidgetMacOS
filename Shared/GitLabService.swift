@@ -87,7 +87,9 @@ nonisolated struct GitLabService: ContributionService {
             accessToken: accessToken
         )
         let formatter = ISO8601DateFormatter()
-        formatter.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
+        formatter.formatOptions = [
+            .withInternetDateTime, .withFractionalSeconds,
+        ]
 
         var counts: [Date: Int] = [:]
         for event in events where event.isContribution {

@@ -1,0 +1,32 @@
+name: Checks
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: macos-26
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install SwiftLint
+        run: brew install --quiet swiftlint
+
+      - name: Check formatting
+        run: make format-check
+
+      - name: Lint
+        if: ${{ !cancelled() }}
+        run: make lint
+
+      - name: Build and test
+        if: ${{ !cancelled() }}
+        run: make test

@@ -41,6 +41,7 @@
 		00A91BF62E8816DB00A5D4D4 /* GithubContributionWidgetExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = GithubContributionWidgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		00A91BF82E8816DB00A5D4D4 /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
 		00A91BFA2E8816DB00A5D4D4 /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
+		00A91C232E8816DC00A5D4D4 /* GithubContributionWidgetTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = GithubContributionWidgetTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -72,6 +73,11 @@
 			path = Shared;
 			sourceTree = "<group>";
 		};
+		00A91C212E8816DC00A5D4D4 /* Tests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Tests;
+			sourceTree = "<group>";
+		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -91,6 +97,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		00A91C252E8816DC00A5D4D4 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -100,6 +113,7 @@
 				00A91BE62E88169E00A5D4D4 /* GithubContributionWidgetMacOS */,
 				00A91BFC2E8816DB00A5D4D4 /* GithubContributionWidget */,
 				00A91C202E8816DC00A5D4D4 /* Shared */,
+				00A91C212E8816DC00A5D4D4 /* Tests */,
 				00A91BF72E8816DB00A5D4D4 /* Frameworks */,
 				00A91BE52E88169E00A5D4D4 /* Products */,
 			);
@@ -110,6 +124,7 @@
 			children = (
 				00A91BE42E88169E00A5D4D4 /* GitHub Contributions.app */,
 				00A91BF62E8816DB00A5D4D4 /* GithubContributionWidgetExtension.appex */,
+				00A91C232E8816DC00A5D4D4 /* GithubContributionWidgetTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -174,6 +189,29 @@
 			productReference = 00A91BF62E8816DB00A5D4D4 /* GithubContributionWidgetExtension.appex */;
 			productType = "com.apple.product-type.app-extension";
 		};
+		00A91C222E8816DC00A5D4D4 /* GithubContributionWidgetTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 00A91C272E8816DC00A5D4D4 /* Build configuration list for PBXNativeTarget "GithubContributionWidgetTests" */;
+			buildPhases = (
+				00A91C242E8816DC00A5D4D4 /* Sources */,
+				00A91C252E8816DC00A5D4D4 /* Frameworks */,
+				00A91C262E8816DC00A5D4D4 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				00A91C202E8816DC00A5D4D4 /* Shared */,
+				00A91C212E8816DC00A5D4D4 /* Tests */,
+			);
+			name = GithubContributionWidgetTests;
+			packageProductDependencies = (
+			);
+			productName = GithubContributionWidgetTests;
+			productReference = 00A91C232E8816DC00A5D4D4 /* GithubContributionWidgetTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -189,6 +227,9 @@
 					};
 					00A91BF52E8816DB00A5D4D4 = {
 						CreatedOnToolsVersion = 26.0.1;
+					};
+					00A91C222E8816DC00A5D4D4 = {
+						CreatedOnToolsVersion = 26.5;
 					};
 				};
 			};
@@ -208,6 +249,7 @@
 			targets = (
 				00A91BE32E88169E00A5D4D4 /* GithubContributionWidgetMacOS */,
 				00A91BF52E8816DB00A5D4D4 /* GithubContributionWidgetExtension */,
+				00A91C222E8816DC00A5D4D4 /* GithubContributionWidgetTests */,
 			);
 		};
 /* End PBXProject section */
@@ -227,6 +269,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		00A91C262E8816DC00A5D4D4 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
@@ -238,6 +287,13 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		00A91BF22E8816DB00A5D4D4 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		00A91C242E8816DC00A5D4D4 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -528,6 +584,38 @@
 			};
 			name = Release;
 		};
+		00A91C282E8816DC00A5D4D4 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(APP_BUNDLE_ID).Tests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		00A91C292E8816DC00A5D4D4 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(APP_BUNDLE_ID).Tests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -554,6 +642,15 @@
 			buildConfigurations = (
 				00A91C0D2E8816DC00A5D4D4 /* Debug */,
 				00A91C0E2E8816DC00A5D4D4 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		00A91C272E8816DC00A5D4D4 /* Build configuration list for PBXNativeTarget "GithubContributionWidgetTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				00A91C282E8816DC00A5D4D4 /* Debug */,
+				00A91C292E8816DC00A5D4D4 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

@@ -12,7 +12,8 @@ struct ContributionCell: View {
         let isMonochrome = renderingMode != .fullColor || !showsBackground
         let level = Double(max(0, intensity.rawValue))
         let brightness = 0.25 + 0.1875 * level
-        let color = isMonochrome && intensity != .transparent
+        let color =
+            isMonochrome && intensity != .transparent
             ? Color(white: brightness)
             : intensity.color
 

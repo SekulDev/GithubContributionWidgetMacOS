@@ -41,7 +41,8 @@ struct Provider: AppIntentTimelineProvider {
             } catch AccountStoreError.reauthorizationRequired {
                 message = "Open the app to reconnect \(label)"
             } catch AccountStoreError.accountNotFound {
-                message = "\(label) was removed. Edit the widget to choose another account"
+                message =
+                    "\(label) was removed. Edit the widget to choose another account"
             } catch {
                 message = "Couldn't load \(label). Trying again soon"
                 minutes = 5
@@ -77,8 +78,8 @@ struct SimpleEntry: TimelineEntry {
     let date: Date
     let configuration: ConfigurationAppIntent
     let contributions: [ContributionDay]
-    var profileURL: URL? = nil
-    var message: String? = nil
+    var profileURL: URL?
+    var message: String?
 }
 
 struct GithubContributionWidgetEntryView: View {

@@ -87,7 +87,7 @@ nonisolated struct OAuthClient: Sendable {
                 case "access_denied": throw OAuthError.accessDenied
                 default: throw error.asOAuthError
                 }
-            } catch where error is URLError || error is HTTPError {
+            } catch let error where error is URLError || error is HTTPError {
                 try Task.checkCancellation()
             }
         }

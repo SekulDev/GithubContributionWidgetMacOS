@@ -103,6 +103,20 @@ Debug builds are a separate app, so they can be installed next to the release:
 | Bundle ID      | `io.github.sekuldev.GithubContributionWidget` | `io.github.sekuldev.GithubContributionWidget.dev` |
 | Accounts folder | `GithubContributionWidget`                  | `GithubContributionWidget-Dev`                   |
 
+### Checks
+
+Install the linter once with `brew install swiftlint`. The formatter, `swift format`, comes with Xcode.
+
+| Command             | What it does                                             |
+| ------------------- | -------------------------------------------------------- |
+| `make format`       | Formats the code                                         |
+| `make format-check` | Checks the formatting without changing files             |
+| `make lint`         | Runs SwiftLint                                           |
+| `make test`         | Builds the app and runs the tests                        |
+| `make check`        | Runs all three checks, like CI does on every pull request |
+
+Rules for coding agents are in `AGENTS.md`.
+
 ### Releasing
 
 Push a version tag from `main`. GitHub Actions builds the app and publishes the release. Pushes to `main` without a tag only check that it builds:
