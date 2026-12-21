@@ -21,4 +21,7 @@ struct ConfigurationAppIntent: WidgetConfigurationIntent {
 
     @Parameter(title: "Account", optionsProvider: AccountOptionsProvider())
     var account: String?
+
+    @Parameter(title: "Theme", default: .auto)
+    var theme: ThemeOption
 }

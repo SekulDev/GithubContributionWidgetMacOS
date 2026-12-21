@@ -1,0 +1,88 @@
+import SwiftUI
+
+struct ColorTheme: Theme, Equatable {
+    let light: ThemePalette
+    let dark: ThemePalette
+
+    func palette(for colorScheme: ColorScheme, on date: Date) -> ThemePalette {
+        colorScheme == .dark ? dark : light
+    }
+}
+
+extension ColorTheme {
+    static let github = ColorTheme(
+        light: ThemePalette(
+            background: .white,
+            none: Color(hex: "eff2f5"),
+            low: Color(hex: "aceebb"),
+            medium: Color(hex: "4ac26b"),
+            high: Color(hex: "2da44e"),
+            veryHigh: Color(hex: "116329")
+        ),
+        dark: ThemePalette(
+            background: .black,
+            none: Color(hex: "29333d"),
+            low: Color(hex: "0e4429"),
+            medium: Color(hex: "006d32"),
+            high: Color(hex: "26a641"),
+            veryHigh: Color(hex: "39d353")
+        )
+    )
+
+    static let gitlab = ColorTheme(
+        light: ThemePalette(
+            background: .white,
+            none: Color(hex: "ededed"),
+            low: Color(hex: "acd5f2"),
+            medium: Color(hex: "7fa8c9"),
+            high: Color(hex: "527ba0"),
+            veryHigh: Color(hex: "254e77")
+        ),
+        dark: ThemePalette(
+            background: .black,
+            none: Color(hex: "2b2b2b"),
+            low: Color(hex: "254e77"),
+            medium: Color(hex: "527ba0"),
+            high: Color(hex: "7fa8c9"),
+            veryHigh: Color(hex: "acd5f2")
+        )
+    )
+
+    static let halloween = ColorTheme(
+        light: ThemePalette(
+            background: .white,
+            none: Color(hex: "eff2f5"),
+            low: Color(hex: "f0db3d"),
+            medium: Color(hex: "ffd642"),
+            high: Color(hex: "f68c41"),
+            veryHigh: Color(hex: "1f2328")
+        ),
+        dark: ThemePalette(
+            background: Color(hex: "0d1117"),
+            none: Color(hex: "151b23"),
+            low: Color(hex: "fac68f"),
+            medium: Color(hex: "c46212"),
+            high: Color(hex: "984b10"),
+            veryHigh: Color(hex: "e3d04f")
+        )
+    )
+
+    static let winter = ColorTheme(
+        light: ThemePalette(
+            background: .white,
+            none: Color(hex: "eff2f5"),
+            low: Color(hex: "b6e3ff"),
+            medium: Color(hex: "54aeff"),
+            high: Color(hex: "0969da"),
+            veryHigh: Color(hex: "0a3069")
+        ),
+        dark: ThemePalette(
+            background: Color(hex: "0d1117"),
+            none: Color(hex: "151b23"),
+            low: Color(hex: "0c2d6b"),
+            medium: Color(hex: "1158c7"),
+            high: Color(hex: "58a6ff"),
+            veryHigh: Color(hex: "cae8ff")
+        )
+    )
+}

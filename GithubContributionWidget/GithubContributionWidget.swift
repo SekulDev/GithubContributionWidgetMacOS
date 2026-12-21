@@ -85,6 +85,14 @@ struct SimpleEntry: TimelineEntry {
 struct GithubContributionWidgetEntryView: View {
     var entry: Provider.Entry
     @Environment(\.widgetFamily) var family
+    @Environment(\.colorScheme) private var colorScheme
+
+    private var palette: ThemePalette {
+        entry.configuration.theme.theme.palette(
+            for: colorScheme,
+            on: entry.date
+        )
+    }
 
     var body: some View {
         if entry.contributions.isEmpty {
@@ -96,11 +104,15 @@ struct GithubContributionWidgetEntryView: View {
                     .multilineTextAlignment(.center)
                     .padding()
             }
-            .containerBackground(.black, for: .widget)
+            .containerBackground(palette.background, for: .widget)
         } else {
-            ContributionGrid(contributions: entry.contributions, family: family)
-                .containerBackground(.black, for: .widget)
-                .widgetURL(entry.profileURL)
+            ContributionGrid(
+                contributions: entry.contributions,
+                family: family,
+                palette: palette
+            )
+            .containerBackground(palette.background, for: .widget)
+            .widgetURL(entry.profileURL)
         }
     }
 }
