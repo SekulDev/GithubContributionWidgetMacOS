@@ -4,11 +4,22 @@ import WidgetKit
 struct ContributionCell: View {
     let contribution: ContributionDay
     let size: CGFloat
+    @Environment(\.widgetRenderingMode) private var renderingMode
+    @Environment(\.showsWidgetContainerBackground) private var showsBackground
 
     var body: some View {
+        let intensity = contribution.intensity
+        let isMonochrome = renderingMode != .fullColor || !showsBackground
+        let level = Double(max(0, intensity.rawValue))
+        let brightness = 0.25 + 0.1875 * level
+        let color = isMonochrome && intensity != .transparent
+            ? Color(white: brightness)
+            : intensity.color
+
         RoundedRectangle(cornerRadius: size * 0.2)
-            .fill(contribution.intensity.color)
+            .fill(color)
             .frame(width: size, height: size)
+            .opacity(isMonochrome ? brightness : 1)
     }
 }
 
