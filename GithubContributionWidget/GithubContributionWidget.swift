@@ -43,6 +43,7 @@ struct Provider: AppIntentTimelineProvider {
             } catch AccountStoreError.accountNotFound {
                 message = "\(label) was removed. Edit the widget to choose another account"
             } catch {
+                message = "Couldn't load \(label). Trying again soon"
                 minutes = 5
             }
         } else if let accounts = try? AccountStore.shared.accounts(),
