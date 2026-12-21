@@ -4,7 +4,7 @@ import WidgetKit
 
 @Observable
 final class AccountsModel {
-    private(set) var accounts: [GitHubAccount] = []
+    private(set) var accounts: [Account] = []
     var errorMessage: String?
 
     private let store = AccountStore.shared
@@ -24,9 +24,21 @@ final class AccountsModel {
         reload()
     }
 
-    func signIn(with code: DeviceCode) async throws -> GitHubAccount {
-        let tokens = try await GitHubAuth.waitForAuthorization(code)
-        let account = try await GitHubAuth.fetchAccount(
+    func gitlabClientID(for instance: URL) -> String? {
+        for account in accounts {
+            if case .gitlab(instance, let clientID) = account.provider {
+                return clientID
+            }
+        }
+        return nil
+    }
+
+    func signIn(to provider: AccountProvider, with code: DeviceCode)
+        async throws -> Account
+    {
+        let service = provider.service
+        let tokens = try await service.oauth.waitForAuthorization(code)
+        let account = try await service.fetchAccount(
             accessToken: tokens.accessToken
         )
         try await store.save(account, tokens: tokens)
@@ -34,7 +46,7 @@ final class AccountsModel {
         return account
     }
 
-    func remove(_ account: GitHubAccount) async {
+    func remove(_ account: Account) async {
         do {
             try await store.remove(id: account.id)
             accountsChanged()

@@ -4,19 +4,24 @@ struct ContentView: View {
     @Bindable var accounts: AccountsModel
 
     private enum SidebarItem: Hashable {
-        case account(GitHubAccount.ID)
+        case account(Account.ID)
         case setupGuide
+    }
+
+    private struct SignInRequest: Identifiable {
+        let id = UUID()
+        var provider: AccountProvider?
     }
 
     @Environment(\.scenePhase) private var scenePhase
     @State private var selection: SidebarItem? = .setupGuide
-    @State private var isAddingAccount = false
-    @State private var accountToRemove: GitHubAccount?
+    @State private var signInRequest: SignInRequest?
+    @State private var accountToRemove: Account?
 
     var body: some View {
         NavigationSplitView {
             List(selection: $selection) {
-                Section("GitHub Accounts") {
+                Section("Accounts") {
                     ForEach(accounts.accounts) { account in
                         AccountRow(account: account)
                             .tag(SidebarItem.account(account.id))
@@ -39,7 +44,7 @@ struct ContentView: View {
             .navigationSplitViewColumnWidth(min: 200, ideal: 230)
             .safeAreaInset(edge: .bottom) {
                 Button {
-                    isAddingAccount = true
+                    signInRequest = SignInRequest()
                 } label: {
                     Label("Add Account", systemImage: "plus")
                         .frame(maxWidth: .infinity)
@@ -53,7 +58,11 @@ struct ContentView: View {
             {
                 AccountDetailView(
                     account: account,
-                    reconnect: { isAddingAccount = true },
+                    reconnect: {
+                        signInRequest = SignInRequest(
+                            provider: account.provider
+                        )
+                    },
                     remove: { accountToRemove = account }
                 )
             } else {
@@ -61,8 +70,11 @@ struct ContentView: View {
             }
         }
         .frame(minWidth: 760, minHeight: 520)
-        .sheet(isPresented: $isAddingAccount) {
-            AddAccountView(accounts: accounts) { account in
+        .sheet(item: $signInRequest) { request in
+            AddAccountView(
+                accounts: accounts,
+                provider: request.provider
+            ) { account in
                 selection = .account(account.id)
             }
         }
@@ -77,9 +89,9 @@ struct ContentView: View {
             Button("Remove", role: .destructive) {
                 Task { await accounts.remove(account) }
             }
-        } message: { _ in
+        } message: { account in
             Text(
-                "Widgets showing this account will stop updating. To also revoke access, remove the app in your GitHub settings under Applications."
+                "Widgets showing this account will stop updating. To also revoke access, remove the app in your \(account.serviceName) settings under Applications."
             )
         }
         .alert(
@@ -100,18 +112,19 @@ struct ContentView: View {
 }
 
 private struct AccountRow: View {
-    let account: GitHubAccount
+    let account: Account
 
     var body: some View {
         HStack(spacing: 10) {
             AvatarView(url: account.avatarURL, size: 26)
             VStack(alignment: .leading, spacing: 1) {
                 Text(account.login)
-                if let name = account.name {
-                    Text(name)
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                }
+                Text(
+                    account.name.map { "\($0) · \(account.serviceName)" }
+                        ?? account.serviceName
+                )
+                .font(.caption)
+                .foregroundStyle(.secondary)
             }
             .lineLimit(1)
             Spacer(minLength: 0)

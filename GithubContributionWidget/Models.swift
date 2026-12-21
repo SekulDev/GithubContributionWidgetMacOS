@@ -1,10 +1,7 @@
 import Foundation
 import SwiftUI
 
-struct ContributionDay {
-    let date: Date
-    let contributionCount: Int?
-
+extension ContributionDay {
     var intensity: ContributionIntensity {
         switch contributionCount {
         case nil:

@@ -2,14 +2,6 @@ import CryptoKit
 import Foundation
 import Security
 
-nonisolated struct GitHubAccount: Codable, Identifiable, Hashable, Sendable {
-    let id: String
-    let login: String
-    let name: String?
-    let avatarURL: URL?
-    var needsReauthorization = false
-}
-
 nonisolated enum AccountStoreError: LocalizedError, Equatable {
     case secureEnclaveUnavailable
     case accountNotFound
@@ -19,7 +11,7 @@ nonisolated enum AccountStoreError: LocalizedError, Equatable {
     var errorDescription: String? {
         switch self {
         case .secureEnclaveUnavailable:
-            "This Mac has no Secure Enclave, which is required to store GitHub tokens."
+            "This Mac has no Secure Enclave, which is required to store sign-in tokens."
         case .accountNotFound:
             "This account is no longer signed in."
         case .reauthorizationRequired:
@@ -41,32 +33,47 @@ nonisolated struct AccountStore: Sendable {
     let directory: URL
 
     private struct Record: Codable {
-        var account: GitHubAccount
-        var tokens: GitHubTokens
+        var account: Account
+        var tokens: OAuthTokens
     }
 
-    func accounts() throws -> [GitHubAccount] {
+    func accounts() throws -> [Account] {
         try load().map(\.account)
     }
 
-    func save(_ account: GitHubAccount, tokens: GitHubTokens) async throws {
-        try await withLock {
-            var records = try load()
-            let record = Record(account: account, tokens: tokens)
-            if let index = records.firstIndex(where: {
-                $0.account.id == account.id
-            }) {
-                records[index] = record
-            } else {
-                records.append(record)
+    func account(id: String) throws -> Account {
+        try account { $0.id == id }
+    }
+
+    func account(label: String) throws -> Account {
+        try account { $0.label == label }
+    }
+
+    private func account(where matches: (Account) -> Bool) throws -> Account {
+        guard let account = try accounts().first(where: matches) else {
+            throw AccountStoreError.accountNotFound
+        }
+        return account
+    }
+
+    func save(_ account: Account, tokens: OAuthTokens) async throws {
+        try await withAccountLock(account.id) {
+            try await update { records in
+                let record = Record(account: account, tokens: tokens)
+                if let index = records.firstIndex(where: {
+                    $0.account.id == account.id
+                }) {
+                    records[index] = record
+                } else {
+                    records.append(record)
+                }
             }
-            try write(records)
         }
     }
 
     func remove(id: String) async throws {
-        try await withLock {
-            try write(load().filter { $0.account.id != id })
+        try await withAccountLock(id) {
+            try await update { $0.removeAll { $0.account.id == id } }
         }
     }
 
@@ -80,11 +87,11 @@ nonisolated struct AccountStore: Sendable {
         let uncancellableRefresh = Task {
             let activity = ProcessInfo.processInfo.beginActivity(
                 options: .userInitiated,
-                reason: "Refreshing GitHub token"
+                reason: "Refreshing access token"
             )
             defer { ProcessInfo.processInfo.endActivity(activity) }
 
-            return try await withLock {
+            return try await withAccountLock(id) {
                 try await refreshToken(for: id, rejected: rejected)
             }
         }
@@ -107,7 +114,7 @@ nonisolated struct AccountStore: Sendable {
     private func refreshToken(for id: String, rejected: String?) async throws
         -> String
     {
-        var records = try load()
+        let records = try load()
         if let token = try usableToken(
             in: records,
             id: id,
@@ -115,20 +122,42 @@ nonisolated struct AccountStore: Sendable {
         ) {
             return token
         }
-        guard let index = records.firstIndex(where: { $0.account.id == id })
+        guard var record = records.first(where: { $0.account.id == id })
         else { throw AccountStoreError.accountNotFound }
 
         do {
-            guard let refreshToken = records[index].tokens.refreshToken else {
-                throw GitHubAuthError.badRefreshToken
+            guard let refreshToken = record.tokens.refreshToken else {
+                throw OAuthError.badRefreshToken
             }
-            records[index].tokens = try await GitHubAuth.refresh(refreshToken)
-            try write(records)
-            return records[index].tokens.accessToken
-        } catch GitHubAuthError.badRefreshToken {
-            records[index].account.needsReauthorization = true
-            try write(records)
+            record.tokens = try await record.account.provider.service.oauth
+                .refresh(refreshToken)
+            try await replace(record)
+            return record.tokens.accessToken
+        } catch OAuthError.badRefreshToken {
+            record.account.needsReauthorization = true
+            try await replace(record)
             throw AccountStoreError.reauthorizationRequired
+        }
+    }
+
+    private func replace(_ record: Record) async throws {
+        try await update { records in
+            guard
+                let index = records.firstIndex(where: {
+                    $0.account.id == record.account.id
+                })
+            else { throw AccountStoreError.accountNotFound }
+            records[index] = record
+        }
+    }
+
+    private func update(_ change: (inout [Record]) throws -> Void)
+        async throws
+    {
+        try await withLock(named: "lock") {
+            var records = try load()
+            try change(&records)
+            try write(records)
         }
     }
 
@@ -218,14 +247,26 @@ nonisolated struct AccountStore: Sendable {
         )
     }
 
-    private func withLock<T>(_ body: () async throws -> T) async throws -> T {
+    private func withAccountLock<T>(
+        _ id: String,
+        _ body: () async throws -> T
+    ) async throws -> T {
+        let digest = SHA256.hash(data: Data(id.utf8))
+            .map { String(format: "%02x", $0) }.joined()
+        return try await withLock(named: "lock-\(digest)", body)
+    }
+
+    private func withLock<T>(
+        named name: String,
+        _ body: () async throws -> T
+    ) async throws -> T {
         try FileManager.default.createDirectory(
             at: directory,
             withIntermediateDirectories: true,
             attributes: [.posixPermissions: 0o700]
         )
         let descriptor = open(
-            directory.appending(path: "lock").path,
+            directory.appending(path: name).path,
             O_CREAT | O_RDWR | O_CLOEXEC,
             0o600
         )
