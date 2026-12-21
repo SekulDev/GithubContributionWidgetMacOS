@@ -1,10 +1,3 @@
-//
-//  GithubContributionWidget.swift
-//  GithubContributionWidget
-//
-//  Created by Sekul on 27.09.2025.
-//
-
 import SwiftUI
 import WidgetKit
 
@@ -32,42 +25,46 @@ struct Provider: AppIntentTimelineProvider {
         for configuration: ConfigurationAppIntent,
         in context: Context
     ) async -> Timeline<SimpleEntry> {
-        var entries: [SimpleEntry] = []
         let currentDate = Date()
+        var contributions: [ContributionDay] = []
+        var message: String?
+        var minutes = 30
 
-        let username = configuration.username
-        let token = configuration.token.isEmpty ? nil : configuration.token
-
-        var minutes = 5
-
-        do {
-            let contributions = try await GitHubAPI.fetchContributions(
-                username: username,
-                token: token
-            )
-            let entry = SimpleEntry(
-                date: currentDate,
-                configuration: configuration,
-                contributions: contributions
-            )
-            entries.append(entry)
-            minutes = 30
-        } catch {
-            let entry = SimpleEntry(
-                date: currentDate,
-                configuration: configuration,
-                contributions: []
-            )
-            entries.append(entry)
+        if let account = configuration.account {
+            do {
+                contributions = try await GitHubAPI.fetchContributions(
+                    accountID: account.id
+                )
+            } catch AccountStoreError.reauthorizationRequired {
+                message = "Open the app to reconnect \(account.login)"
+            } catch AccountStoreError.accountNotFound {
+                message = "\(account.login) was removed. Edit the widget to choose another account"
+            } catch {
+                minutes = 5
+            }
+        } else if let accounts = try? AccountStore.shared.accounts(),
+            accounts.isEmpty
+        {
+            message = "Open the app to add a GitHub account"
+        } else {
+            message = "Edit the widget to choose a GitHub account"
         }
 
+        await AccountStore.shared.renewIdleTokens()
+
+        let entry = SimpleEntry(
+            date: currentDate,
+            configuration: configuration,
+            contributions: contributions,
+            message: message
+        )
         let refreshDate = Calendar.current.date(
             byAdding: .minute,
             value: minutes,
             to: currentDate
         )!
 
-        return Timeline(entries: entries, policy: .after(refreshDate))
+        return Timeline(entries: [entry], policy: .after(refreshDate))
     }
 }
 
@@ -75,6 +72,7 @@ struct SimpleEntry: TimelineEntry {
     let date: Date
     let configuration: ConfigurationAppIntent
     let contributions: [ContributionDay]
+    var message: String? = nil
 }
 
 struct GithubContributionWidgetEntryView: View {
@@ -85,18 +83,20 @@ struct GithubContributionWidgetEntryView: View {
         if entry.contributions.isEmpty {
             ZStack {
                 Color.clear
-                Text("No Data")
+                Text(entry.message ?? "No Data")
                     .foregroundColor(.gray)
                     .font(.caption)
+                    .multilineTextAlignment(.center)
+                    .padding()
             }
             .containerBackground(.black, for: .widget)
         } else {
             ContributionGrid(contributions: entry.contributions, family: family)
-                .containerBackground(.black, for: .widget).widgetURL(
-                    URL(
-                        string:
-                            "https://github.com/\(entry.configuration.username)"
-                    )!
+                .containerBackground(.black, for: .widget)
+                .widgetURL(
+                    entry.configuration.account.flatMap {
+                        URL(string: "https://github.com/\($0.login)")
+                    }
                 )
         }
     }

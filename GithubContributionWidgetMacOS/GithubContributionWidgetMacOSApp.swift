@@ -1,10 +1,3 @@
-//
-//  GithubContributionWidgetMacOSApp.swift
-//  GithubContributionWidgetMacOS
-//
-//  Created by Sekul on 27.09.2025.
-//
-
 import SwiftUI
 
 class AppDelegate: NSObject, NSApplicationDelegate {
@@ -18,10 +11,11 @@ struct GithubContributionWidgetMacOSApp: App {
 
     @Environment(\.openURL) var openURL
     @NSApplicationDelegateAdaptor(AppDelegate.self) var appDelegate
+    @State private var accounts = AccountsModel()
 
     var body: some Scene {
         WindowGroup {
-            ContentView().onOpenURL { url in
+            ContentView(accounts: accounts).onOpenURL { url in
                 if let url = URL(string: url.absoluteString) {
                     NSWorkspace.shared.open(url)
                 }

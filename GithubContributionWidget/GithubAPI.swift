@@ -1,23 +1,30 @@
-//
-//  GithubAPI.swift
-//  GithubContributionWidgetMacOS
-//
-//  Created by Sekul on 27.09.2025.
-//
-
 import Foundation
 
 struct GitHubAPI {
     static let endpoint = URL(string: "https://api.github.com/graphql")!
 
-    static func fetchContributions(username: String, token: String?)
-        async throws -> [ContributionDay]
+    static func fetchContributions(accountID: String) async throws
+        -> [ContributionDay]
     {
-        guard !username.isEmpty else { return [] }
+        let store = AccountStore.shared
+        let token = try await store.accessToken(for: accountID)
+        do {
+            return try await fetchContributions(token: token)
+        } catch GitHubAuthError.unauthorized {
+            let newToken = try await store.accessToken(
+                for: accountID,
+                rejected: token
+            )
+            return try await fetchContributions(token: newToken)
+        }
+    }
 
+    private static func fetchContributions(token: String) async throws
+        -> [ContributionDay]
+    {
         let query = """
             {
-              user(login: "\(username)") {
+              viewer {
                 contributionsCollection {
                   contributionCalendar {
                     weeks {
@@ -34,27 +41,17 @@ struct GitHubAPI {
 
         var request = URLRequest(url: endpoint)
         request.httpMethod = "POST"
-        if let token {
-            request.addValue(
-                "Bearer \(token)",
-                forHTTPHeaderField: "Authorization"
-            )
-        }
+        request.addValue("Bearer \(token)", forHTTPHeaderField: "Authorization")
         request.addValue("application/json", forHTTPHeaderField: "Content-Type")
 
         let body = ["query": query]
         request.httpBody = try JSONSerialization.data(withJSONObject: body)
 
-        let (data, response) = try await URLSession.shared.data(for: request)
-
-        guard let httpResponse = response as? HTTPURLResponse,
-            (200..<300).contains(httpResponse.statusCode)
-        else {
-            throw URLError(.badServerResponse)
-        }
+        let (data, response) = try await GitHubAuth.session.data(for: request)
+        try GitHubAuth.validate(response)
 
         let decoded = try JSONDecoder().decode(GraphQLResponse.self, from: data)
-        let weeks = decoded.data.user.contributionsCollection
+        let weeks = decoded.data.viewer.contributionsCollection
             .contributionCalendar.weeks
         let days = weeks.flatMap { $0.contributionDays }
 
@@ -80,7 +77,7 @@ struct GraphQLResponse: Codable {
 }
 
 struct GitHubData: Codable {
-    let user: GitHubUser
+    let viewer: GitHubUser
 }
 
 struct GitHubUser: Codable {
