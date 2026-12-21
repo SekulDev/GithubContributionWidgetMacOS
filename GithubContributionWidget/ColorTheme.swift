@@ -20,12 +20,12 @@ extension ColorTheme {
             veryHigh: Color(hex: "116329")
         ),
         dark: ThemePalette(
-            background: .black,
-            none: Color(hex: "29333d"),
-            low: Color(hex: "0e4429"),
-            medium: Color(hex: "006d32"),
-            high: Color(hex: "26a641"),
-            veryHigh: Color(hex: "39d353")
+            background: Color(hex: "0d1117"),
+            none: Color(hex: "161b22"),
+            low: Color(hex: "07351a"),
+            medium: Color(hex: "074e24"),
+            high: Color(hex: "187a33"),
+            veryHigh: Color(hex: "2da44e")
         )
     )
 

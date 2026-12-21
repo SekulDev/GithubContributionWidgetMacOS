@@ -83,36 +83,54 @@ struct SimpleEntry: TimelineEntry {
 }
 
 struct GithubContributionWidgetEntryView: View {
-    var entry: Provider.Entry
-    @Environment(\.widgetFamily) var family
+    let entry: Provider.Entry
     @Environment(\.colorScheme) private var colorScheme
 
-    private var palette: ThemePalette {
-        entry.configuration.theme.palette(
+    var body: some View {
+        let palette = entry.configuration.theme.palette(
             for: colorScheme,
             on: entry.date
         )
+
+        GithubContributionWidgetContent(entry: entry, palette: palette)
+            .containerBackground(palette.background, for: .widget)
     }
+}
+
+private struct GithubContributionWidgetContent: View {
+    let entry: Provider.Entry
+    let palette: ThemePalette
+    @Environment(\.widgetRenderingMode) private var renderingMode
+    @Environment(\.showsWidgetContainerBackground) private var showsBackground
 
     var body: some View {
-        if entry.contributions.isEmpty {
-            ZStack {
-                Color.clear
-                Text(entry.message ?? "No Data")
-                    .foregroundColor(.gray)
-                    .font(.caption)
-                    .multilineTextAlignment(.center)
-                    .padding()
+        let isMonochrome = renderingMode != .fullColor || !showsBackground
+
+        Group {
+            if entry.contributions.isEmpty {
+                ZStack {
+                    Color.clear
+                    Text(entry.message ?? "No Data")
+                        .foregroundColor(
+                            isMonochrome ? .gray : Color.primary.opacity(0.7)
+                        )
+                        .font(.caption)
+                        .multilineTextAlignment(.center)
+                        .padding()
+                }
+            } else {
+                ContributionGrid(
+                    contributions: entry.contributions,
+                    isMonochrome: isMonochrome,
+                    palette: palette
+                )
+                .widgetURL(entry.profileURL)
             }
-            .containerBackground(palette.background, for: .widget)
-        } else {
-            ContributionGrid(
-                contributions: entry.contributions,
-                family: family,
-                palette: palette
-            )
-            .containerBackground(palette.background, for: .widget)
-            .widgetURL(entry.profileURL)
+        }
+        .background {
+            if !isMonochrome {
+                palette.background
+            }
         }
     }
 }
