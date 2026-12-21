@@ -71,6 +71,7 @@ struct SetupGuideView: View {
                             "Right-click on the newly added widget",
                             "Select 'Edit Widget' from the menu",
                             "Choose your account from the list",
+                            "To add up several accounts in one graph, turn on 'Combine Accounts' and choose them",
                             "Click 'Done' to save your settings",
                         ]
                     )
