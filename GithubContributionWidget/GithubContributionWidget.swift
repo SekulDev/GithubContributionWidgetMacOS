@@ -84,23 +84,38 @@ struct SimpleEntry: TimelineEntry {
 
 struct GithubContributionWidgetEntryView: View {
     var entry: Provider.Entry
-    @Environment(\.widgetFamily) var family
+    @Environment(\.widgetRenderingMode) private var renderingMode
+    @Environment(\.showsWidgetContainerBackground) private var showsBackground
+
+    static var backgroundColor: Color { Color(hex: "0d1117") }
 
     var body: some View {
-        if entry.contributions.isEmpty {
-            ZStack {
-                Color.clear
-                Text(entry.message ?? "No Data")
-                    .foregroundColor(.gray)
-                    .font(.caption)
-                    .multilineTextAlignment(.center)
-                    .padding()
-            }
-            .containerBackground(.black, for: .widget)
-        } else {
-            ContributionGrid(contributions: entry.contributions, family: family)
-                .containerBackground(.black, for: .widget)
+        let isMonochrome = renderingMode != .fullColor || !showsBackground
+
+        Group {
+            if entry.contributions.isEmpty {
+                ZStack {
+                    Color.clear
+                    Text(entry.message ?? "No Data")
+                        .foregroundColor(
+                            isMonochrome ? .gray : .white.opacity(0.7)
+                        )
+                        .font(.caption)
+                        .multilineTextAlignment(.center)
+                        .padding()
+                }
+            } else {
+                ContributionGrid(
+                    contributions: entry.contributions,
+                    isMonochrome: isMonochrome
+                )
                 .widgetURL(entry.profileURL)
+            }
+        }
+        .background {
+            if !isMonochrome {
+                Self.backgroundColor
+            }
         }
     }
 }
@@ -121,6 +136,9 @@ struct GithubContributionWidget: Widget {
             provider: Provider()
         ) { entry in
             GithubContributionWidgetEntryView(entry: entry)
+                .containerBackground(
+                    GithubContributionWidgetEntryView.backgroundColor,
+                    for: .widget)
         }
         .configurationDisplayName(displayName)
         .description("Track your GitHub or GitLab contribution activity.")

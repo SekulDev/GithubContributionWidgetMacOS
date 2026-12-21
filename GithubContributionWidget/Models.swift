@@ -30,12 +30,11 @@ enum ContributionIntensity: Int, Hashable, CaseIterable {
         switch self {
         case .transparent:
             return Color.black.opacity(0)
-        case .none:
-            return Color(red: 0.16, green: 0.20, blue: 0.24)
-        case .low: return Color(hex: "0e4429")
-        case .medium: return Color(hex: "006d32")
-        case .high: return Color(hex: "26a641")
-        case .veryHigh: return Color(hex: "39d353")
+        case .none: return Color(hex: "161b22")
+        case .low: return Color(hex: "07351a")
+        case .medium: return Color(hex: "074e24")
+        case .high: return Color(hex: "187a33")
+        case .veryHigh: return Color(hex: "2da44e")
         }
     }
 }
