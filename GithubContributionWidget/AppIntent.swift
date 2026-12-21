@@ -1,8 +1,9 @@
 import AppIntents
 import WidgetKit
 
-// Parameters must be plain strings. macOS doesn't restore a saved AppEntity or
-// AppEnum in this widget and silently uses the default value instead.
+// Parameters must be plain values like String or Bool. macOS doesn't restore a
+// saved AppEntity or AppEnum in this widget and silently uses the default value
+// instead.
 struct AccountOptionsProvider: DynamicOptionsProvider {
     func results() async throws -> [String] {
         try AccountStore.shared.accounts().map(\.label)
@@ -10,6 +11,12 @@ struct AccountOptionsProvider: DynamicOptionsProvider {
 
     func defaultResult() async -> String? {
         try? AccountStore.shared.accounts().first?.label
+    }
+}
+
+struct CombinedAccountsOptionsProvider: DynamicOptionsProvider {
+    func results() async throws -> [String] {
+        try AccountStore.shared.accounts().map(\.label)
     }
 }
 
@@ -29,11 +36,40 @@ struct ConfigurationAppIntent: WidgetConfigurationIntent {
         "Configure your contribution widget"
     )
 
+    @Parameter(title: "Theme", optionsProvider: ThemeOptionsProvider())
+    var themeName: String?
+
     @Parameter(title: "Account", optionsProvider: AccountOptionsProvider())
     var account: String?
 
-    @Parameter(title: "Theme", optionsProvider: ThemeOptionsProvider())
-    var themeName: String?
+    @Parameter(
+        title: "Accounts to Combine",
+        optionsProvider: CombinedAccountsOptionsProvider()
+    )
+    var combinedAccounts: [String]?
+
+    @Parameter(title: "Combine Accounts", default: false)
+    var combinesAccounts: Bool
+
+    static var parameterSummary: some ParameterSummary {
+        When(\.$combinesAccounts, .equalTo, true) {
+            Summary {
+                \.$themeName
+                \.$combinedAccounts
+                \.$combinesAccounts
+            }
+        } otherwise: {
+            Summary {
+                \.$themeName
+                \.$account
+                \.$combinesAccounts
+            }
+        }
+    }
+
+    var accountLabels: [String] {
+        combinesAccounts ? combinedAccounts ?? [] : account.map { [$0] } ?? []
+    }
 
     var theme: any Theme {
         let option = themeName.flatMap(ThemeOption.init) ?? .auto

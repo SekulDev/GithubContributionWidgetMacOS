@@ -49,13 +49,19 @@ It downloads the latest release, puts **GitHub Contributions** in your Applicati
 
 1. Right-click on the newly added widget
 2. Select **"Edit Widget"**
-3. Choose your account from the list
-4. Choose a theme: **Auto**, **GitHub**, **GitLab**, **Halloween**, **Winter** or **Monochrome**. Auto, the default, is the GitHub theme, except for Halloween on October 31 and Winter on December 24–26. Every theme follows the light or dark appearance of your Mac
+3. Choose a theme: **Auto**, **GitHub**, **GitLab**, **Halloween**, **Winter** or **Monochrome**. Auto, the default, is the GitHub theme, except for Halloween on October 31 and Winter on December 24–26. Every theme follows the light or dark appearance of your Mac
+4. Choose your account from the list
 5. Click **"Done"** to save your settings
 
 **You're all set!** Enjoy tracking your contributions right from your desktop.
 
 Upgrading from a version that used personal access tokens? Add your account in the app, choose it in each widget, and delete the old token on GitHub.
+
+### Combining Accounts
+
+To see several accounts in one graph, for example your private GitHub and your company's GitLab, turn on **"Combine Accounts"** in the widget settings and choose them under **"Accounts to Combine"**. Each day then shows the sum of their contributions. The switch is off by default and applies only to that widget. Turning it off brings back the single account you had before.
+
+If one of the accounts can't be loaded, the widget tells you which one instead of showing an incomplete sum.
 
 ## How Sign-In Works
 
