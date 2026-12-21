@@ -1,10 +1,10 @@
 import SwiftUI
-import WidgetKit
 
 struct ContributionCell: View {
     let contribution: ContributionDay
     let size: CGFloat
     let isMonochrome: Bool
+    let palette: ThemePalette
 
     var body: some View {
         let intensity = contribution.intensity
@@ -14,7 +14,7 @@ struct ContributionCell: View {
         let color =
             isMonochrome && intensity != .transparent
             ? .white
-            : intensity.color
+            : palette.color(for: intensity)
 
         RoundedRectangle(cornerRadius: size * 0.2)
             .fill(color)
@@ -26,6 +26,7 @@ struct ContributionCell: View {
 struct ContributionGrid: View {
     let contributions: [ContributionDay]
     let isMonochrome: Bool
+    let palette: ThemePalette
 
     private let spacing: CGFloat = 3
 
@@ -64,7 +65,8 @@ struct ContributionGrid: View {
                             ContributionCell(
                                 contribution: weeksArray[weekIndex][dayIndex],
                                 size: cellSize,
-                                isMonochrome: isMonochrome
+                                isMonochrome: isMonochrome,
+                                palette: palette
                             )
                         }
                     }

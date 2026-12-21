@@ -83,11 +83,25 @@ struct SimpleEntry: TimelineEntry {
 }
 
 struct GithubContributionWidgetEntryView: View {
-    var entry: Provider.Entry
+    let entry: Provider.Entry
+    @Environment(\.colorScheme) private var colorScheme
+
+    var body: some View {
+        let palette = entry.configuration.theme.palette(
+            for: colorScheme,
+            on: entry.date
+        )
+
+        GithubContributionWidgetContent(entry: entry, palette: palette)
+            .containerBackground(palette.background, for: .widget)
+    }
+}
+
+private struct GithubContributionWidgetContent: View {
+    let entry: Provider.Entry
+    let palette: ThemePalette
     @Environment(\.widgetRenderingMode) private var renderingMode
     @Environment(\.showsWidgetContainerBackground) private var showsBackground
-
-    static var backgroundColor: Color { Color(hex: "0d1117") }
 
     var body: some View {
         let isMonochrome = renderingMode != .fullColor || !showsBackground
@@ -98,7 +112,7 @@ struct GithubContributionWidgetEntryView: View {
                     Color.clear
                     Text(entry.message ?? "No Data")
                         .foregroundColor(
-                            isMonochrome ? .gray : .white.opacity(0.7)
+                            isMonochrome ? .gray : Color.primary.opacity(0.7)
                         )
                         .font(.caption)
                         .multilineTextAlignment(.center)
@@ -107,14 +121,15 @@ struct GithubContributionWidgetEntryView: View {
             } else {
                 ContributionGrid(
                     contributions: entry.contributions,
-                    isMonochrome: isMonochrome
+                    isMonochrome: isMonochrome,
+                    palette: palette
                 )
                 .widgetURL(entry.profileURL)
             }
         }
         .background {
             if !isMonochrome {
-                Self.backgroundColor
+                palette.background
             }
         }
     }
@@ -136,9 +151,6 @@ struct GithubContributionWidget: Widget {
             provider: Provider()
         ) { entry in
             GithubContributionWidgetEntryView(entry: entry)
-                .containerBackground(
-                    GithubContributionWidgetEntryView.backgroundColor,
-                    for: .widget)
         }
         .configurationDisplayName(displayName)
         .description("Track your GitHub or GitLab contribution activity.")
