@@ -104,12 +104,16 @@ struct GithubContributionWidgetEntryView: View {
     @Environment(\.colorScheme) private var colorScheme
 
     var body: some View {
+        let appearanceColorScheme = entry.configuration.appearance.colorScheme(
+            for: colorScheme
+        )
         let palette = entry.configuration.theme.palette(
-            for: colorScheme,
+            for: appearanceColorScheme,
             on: entry.date
         )
 
         GithubContributionWidgetContent(entry: entry, palette: palette)
+            .environment(\.colorScheme, appearanceColorScheme)
             .containerBackground(palette.background, for: .widget)
     }
 }

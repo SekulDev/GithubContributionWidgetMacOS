@@ -1,5 +1,19 @@
 import SwiftUI
 
+enum WidgetAppearance: String, CaseIterable {
+    case system = "System"
+    case light = "Light"
+    case dark = "Dark"
+
+    func colorScheme(for systemColorScheme: ColorScheme) -> ColorScheme {
+        switch self {
+        case .system: systemColorScheme
+        case .light: .light
+        case .dark: .dark
+        }
+    }
+}
+
 protocol Theme {
     func palette(for colorScheme: ColorScheme, on date: Date) -> ThemePalette
 }
