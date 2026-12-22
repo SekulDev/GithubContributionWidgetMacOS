@@ -9,7 +9,7 @@ A simple macOS widget that displays your GitHub or GitLab contribution graph dir
 - Contribution graph right on your desktop
 - GitHub, gitlab.com and self-hosted GitLab accounts
 - Several accounts, with a different one in each widget or a few combined into one graph
-- Six themes that follow light and dark mode, including seasonal ones for Halloween and Winter
+- Six themes with light and dark appearances, including seasonal ones for Halloween and Winter
 - Automatic refresh about every 30 minutes
 - Click the widget to open your profile (single-account widgets)
 - Sign-in through the browser, with no personal access tokens to create
@@ -62,9 +62,10 @@ It downloads the latest release, puts **GitHub Contributions** in your Applicati
 
 1. Right-click on the newly added widget
 2. Select **"Edit Widget"**
-3. Choose a theme: **Auto**, **GitHub**, **GitLab**, **Halloween**, **Winter** or **Monochrome**. Auto, the default, is the GitHub theme, except for Halloween on October 31 and Winter on December 24–26. Every theme follows the light or dark appearance of your Mac
-4. Choose your account from the list
-5. Click **"Done"** to save your settings
+3. Choose a theme: **Auto**, **GitHub**, **GitLab**, **Halloween**, **Winter** or **Monochrome**. Auto, the default, is the GitHub theme, except for Halloween on October 31 and Winter on December 24–26
+4. Choose **System**, **Light**, or **Dark** under **Appearance**. System is the default and follows your Mac's appearance
+5. Choose your account from the list
+6. Click **"Done"** to save your settings
 
 **You're all set!** Enjoy tracking your contributions right from your desktop.
 

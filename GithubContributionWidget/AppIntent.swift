@@ -30,6 +30,16 @@ struct ThemeOptionsProvider: DynamicOptionsProvider {
     }
 }
 
+struct AppearanceOptionsProvider: DynamicOptionsProvider {
+    func results() async -> [String] {
+        WidgetAppearance.allCases.map(\.rawValue)
+    }
+
+    func defaultResult() async -> String? {
+        WidgetAppearance.system.rawValue
+    }
+}
+
 struct ConfigurationAppIntent: WidgetConfigurationIntent {
     static var title: LocalizedStringResource = "Configuration"
     static var description = IntentDescription(
@@ -38,6 +48,10 @@ struct ConfigurationAppIntent: WidgetConfigurationIntent {
 
     @Parameter(title: "Theme", optionsProvider: ThemeOptionsProvider())
     var themeName: String?
+
+    @Parameter(
+        title: "Appearance", optionsProvider: AppearanceOptionsProvider())
+    var appearanceName: String?
 
     @Parameter(title: "Account", optionsProvider: AccountOptionsProvider())
     var account: String?
@@ -55,12 +69,14 @@ struct ConfigurationAppIntent: WidgetConfigurationIntent {
         When(\.$combinesAccounts, .equalTo, true) {
             Summary {
                 \.$themeName
+                \.$appearanceName
                 \.$combinedAccounts
                 \.$combinesAccounts
             }
         } otherwise: {
             Summary {
                 \.$themeName
+                \.$appearanceName
                 \.$account
                 \.$combinesAccounts
             }
@@ -74,5 +90,9 @@ struct ConfigurationAppIntent: WidgetConfigurationIntent {
     var theme: any Theme {
         let option = themeName.flatMap(ThemeOption.init) ?? .auto
         return option.theme
+    }
+
+    var appearance: WidgetAppearance {
+        appearanceName.flatMap(WidgetAppearance.init) ?? .system
     }
 }
